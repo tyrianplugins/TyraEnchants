@@ -1,0 +1,7 @@
+{
+  "name": "tyraenchants-server-test",
+  "private": true,
+  "type": "module",
+  "description": "Mines on a real server during the build",
+  "dependencies": { "mineflayer": "4.39.1", "vec3": "0.1.10" }
+}

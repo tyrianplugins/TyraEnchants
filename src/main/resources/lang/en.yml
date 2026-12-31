@@ -1,0 +1,28 @@
+# Colors and formatting: https://docs.papermc.io/adventure/minimessage/format/
+enchant-drill: 'Drill'
+enchant-haste: 'Haste'
+enchant-xp_boost: 'XP Boost'
+
+list-title: '<gold><bold>TyraEnchants</bold>'
+list-drill: '<yellow>drill <gray><level>: mines <size>x<size>'
+list-haste: '<yellow>haste <gray><level>: Haste <level> while holding it'
+list-xp_boost: '<yellow>xp_boost <gray><level>: <multiplier>x XP from blocks'
+list-help: '<gray>/tyraenchants add, remove, book, pickaxe, reload'
+
+drill-size: '<gold>Drill <size>x<size></gold>'
+drill-size-sneak: '<gold>Drill <size>x<size></gold> <gray>- sneak to mine one block'
+
+added: '<green>Added <enchant> to your pickaxe.'
+removed: '<green>Removed <enchant> from your pickaxe.'
+given: '<green>Gave <item> to <player>.'
+item-book: 'a book with <enchant>'
+item-pickaxe: 'a fully enchanted pickaxe'
+reloaded: '<green>Config reloaded.'
+reload-failed: '<red>The config has a mistake, so the old settings stay: <error>'
+
+hold-pickaxe: '<red>Hold a pickaxe in your main hand.'
+not-on-pickaxe: '<red>Your pickaxe doesn''t have <enchant>.'
+unknown-enchant: '<red>No such enchantment. Choose drill, haste or xp_boost.'
+level-too-high: '<red>The highest level is <max>.'
+name-a-player: '<red>Name a player when you use this from the console.'
+players-only: '<red>Only players can do this.'

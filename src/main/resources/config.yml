@@ -1,0 +1,31 @@
+# TyraEnchants
+# /tyraenchants reload applies changes. Settings marked (restart) need a server restart,
+# because Minecraft only accepts new enchantments while it starts.
+
+# en or hu. The names of the enchantments change after a restart.
+language: en
+
+drill:
+  # Area per level: Drill I is 3x3, Drill II is 4x4, Drill III is 6x6. From 1 to 9.
+  # The number of entries is the highest level (restart).
+  sizes: [3, 4, 6]
+  # Sneak to mine only one block.
+  sneak-for-single-block: true
+  # Mining a wall doesn't dig into the floor you stand on: the area moves up instead.
+  keep-floor: true
+  # true: every block costs durability, like normal mining. false: the whole area costs as much as one block.
+  durability-per-block: true
+  # Shows the area above the hotbar when you take the pickaxe in your hand.
+  show-size: true
+  # The area skips these. Blocks with contents (furnaces, hoppers, spawners...) are always skipped.
+  never-break: [budding_amethyst]
+  # Worlds where the drill only mines one block.
+  disabled-worlds: []
+
+haste:
+  # The highest level (restart). Haste II gives the Haste II effect while you hold the pickaxe.
+  max-level: 2
+
+xp-boost:
+  # Multiplies the XP of mined blocks, per level. The number of entries is the highest level (restart).
+  multipliers: [1.5, 2.0, 3.0]

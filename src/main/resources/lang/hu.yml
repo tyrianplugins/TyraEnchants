@@ -1,0 +1,28 @@
+# Színek és formázás: https://docs.papermc.io/adventure/minimessage/format/
+enchant-drill: 'Fúró'
+enchant-haste: 'Sietség'
+enchant-xp_boost: 'XP-bónusz'
+
+list-title: '<gold><bold>TyraEnchants</bold>'
+list-drill: '<yellow>drill <gray><level>: <size>x<size>-os területet bányászik'
+list-haste: '<yellow>haste <gray><level>: Sietség <level>, amíg a kezedben van'
+list-xp_boost: '<yellow>xp_boost <gray><level>: <multiplier>x XP a blokkokból'
+list-help: '<gray>/tyraenchants add, remove, book, pickaxe, reload'
+
+drill-size: '<gold>Fúró <size>x<size></gold>'
+drill-size-sneak: '<gold>Fúró <size>x<size></gold> <gray>- guggolva csak egy blokkot bányászol'
+
+added: '<green>Rákerült a csákányodra: <enchant>.'
+removed: '<green>Lekerült a csákányodról: <enchant>.'
+given: '<green><player> megkapta: <item>.'
+item-book: 'könyv (<enchant>)'
+item-pickaxe: 'teljesen felbűvölt csákány'
+reloaded: '<green>A beállítások újratöltve.'
+reload-failed: '<red>Hiba van a beállításokban, ezért a régiek maradnak érvényben: <error>'
+
+hold-pickaxe: '<red>Vegyél egy csákányt a kezedbe.'
+not-on-pickaxe: '<red>Ezen a csákányon nincs ilyen: <enchant>.'
+unknown-enchant: '<red>Nincs ilyen bűvölés. Válassz: drill, haste vagy xp_boost.'
+level-too-high: '<red>A legmagasabb szint: <max>.'
+name-a-player: '<red>Konzolból add meg a játékos nevét is.'
+players-only: '<red>Ezt csak játékos használhatja.'

@@ -1,0 +1,12 @@
+name: TyraEnchants
+version: '${version}'
+description: '${description}'
+author: Tyrian Plugins
+website: https://github.com/tyrianplugins/TyraEnchants
+main: com.tyrianplugins.tyraenchants.TyraEnchants
+bootstrapper: com.tyrianplugins.tyraenchants.TyraEnchantsBootstrap
+api-version: '1.21.11'
+permissions:
+  tyraenchants.admin:
+    description: Lets you use /tyraenchants.
+    default: op
