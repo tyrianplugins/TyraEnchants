@@ -33,6 +33,8 @@ for (const rule of ['spawn_mobs false', 'random_tick_speed 0', 'advance_time fal
 const bot = mineflayer.createBot({ host: '127.0.0.1', port: 25565, version: '1.21.11', auth: 'offline', username: 'Miner' })
 bot.on('error', error => console.log('bot error', error.message))
 bot.on('kicked', reason => console.log('kicked', JSON.stringify(reason).slice(0, 300)))
+// mineflayer can't read the enchantments of 1.21.11 items. A second is enough for everything here.
+bot.digTime = () => 1000
 const bars = []
 bot._client.on('action_bar', packet => bars.push(JSON.stringify(packet)))
 let spawned = false
