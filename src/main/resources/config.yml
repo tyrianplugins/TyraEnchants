@@ -13,8 +13,11 @@ drill:
   sneak-for-single-block: true
   # Mining a wall doesn't dig into the floor you stand on: the area moves up instead.
   keep-floor: true
-  # true: every block costs durability, like normal mining. false: the whole area costs as much as one block.
-  durability-per-block: true
+  # true: the whole area costs as much durability as one block. false: every block costs durability, like normal mining.
+  area-costs-one-block: true
+  # true: the area takes obsidian and other hard blocks too, if the pickaxe can mine them.
+  # false: blocks more than 10 times harder than the one you mined stay, so nobody gets obsidian by mining stone.
+  break-harder-blocks: true
   # Shows the area above the hotbar when you take the pickaxe in your hand.
   show-size: true
   # The area skips these. Blocks with contents (furnaces, hoppers, spawners...) are always skipped.

@@ -21,9 +21,9 @@ Put the jar from [Releases](https://github.com/tyrianplugins/TyraEnchants/releas
 - The area is one block deep, on the side you hit. 4x4 and 6x6 have no middle block, so they grow toward the part of the block you aim at.
 - Sneak to mine only one block.
 - Mining a wall doesn't dig into the floor you stand on.
-- Every block counts as mined by the player: protection plugins are asked, and Fortune, Silk Touch and durability work as usual.
-- It only takes blocks that need a pickaxe, that yours can mine, and that aren't more than 10 times harder than the one you mined (no obsidian by mining stone). Blocks with contents, like furnaces and spawners, stay.
-- It stops before the pickaxe breaks.
+- Every block counts as mined by the player: protection plugins are asked, and Fortune and Silk Touch work as usual.
+- The whole area costs 1 durability. With `area-costs-one-block: false` every block costs durability, and the extra blocks never break the pickaxe.
+- It takes every block that needs a pickaxe and that yours can mine, obsidian included (`break-harder-blocks: false` stops people from getting obsidian by mining stone). Blocks with contents, like furnaces and spawners, stay.
 
 ## Commands
 

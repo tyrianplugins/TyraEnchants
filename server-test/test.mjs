@@ -89,7 +89,7 @@ for (const [level, size] of levels) {
   check(`drill ${level} mines ${size}x${size}`, gone.length === size * size && gone.every(([, , z]) => z === 2), `${gone.length} blocks`)
   check(`drill ${level} keeps the floor`, Math.min(...heights) === -60 && Math.max(...heights) === -61 + size && bot.blockAt(new Vec3(0, -61, 2)).name === 'grass_block')
   const damage = (await command('data get entity Miner SelectedItem')).match(/"?minecraft:damage"?: (\d+)/)?.[1]
-  check(`drill ${level} costs durability per block`, Number(damage) === size * size, `damage ${damage}`)
+  check(`drill ${level} costs 1 durability`, Number(damage) === 1, `damage ${damage}`)
 }
 
 await wall()
@@ -105,14 +105,28 @@ await wall()
 for (const [x, block] of [[-1, 'furnace'], [1, 'obsidian'], [-2, 'spawner'], [2, 'dirt']]) await command(`setblock ${x} -58 2 ${block}`)
 await sleep(300)
 await dig(0, -59, 2)
-check('furnace, obsidian, spawner and dirt stay', ['furnace', 'obsidian', 'spawner', 'dirt'].every((name, i) => bot.blockAt(new Vec3([-1, 1, -2, 2][i], -58, 2)).name === name) &&
+check('obsidian breaks', bot.blockAt(new Vec3(1, -58, 2)).name === 'air')
+check('furnace, spawner and dirt stay', ['furnace', 'spawner', 'dirt'].every((name, i) => bot.blockAt(new Vec3([-1, -2, 2][i], -58, 2)).name === name) &&
   missing().length === 36, `${missing().length} blocks changed`)
+
+// The other way around: durability per block, and hard blocks stay
+const defaults = fs.readFileSync(config, 'utf8')
+fs.writeFileSync(config, defaults.replace('area-costs-one-block: true', 'area-costs-one-block: false').replace('break-harder-blocks: true', 'break-harder-blocks: false'))
+await command('tyraenchants reload')
+await wall()
+await command('setblock 1 -59 2 obsidian')
+await hold('"tyraenchants:drill":1')
+await dig(0, -59, 2)
+const single = (await command('data get entity Miner SelectedItem')).match(/"?minecraft:damage"?: (\d+)/)?.[1]
+check('config: obsidian stays, durability per block', bot.blockAt(new Vec3(1, -59, 2)).name === 'obsidian' && Number(single) === 8, `damage ${single}`)
 
 await wall()
 await hold('"tyraenchants:drill":3', 1551) // 10 uses left of 1561
 await dig(0, -59, 2)
 const worn = (await command('data get entity Miner SelectedItem')).split('\n')[0]
 check('the area never breaks the pickaxe', missing().length === 9 && /diamond_pickaxe/.test(worn) && /damage"?: 1560/.test(worn), `${missing().length} blocks, ${worn.slice(-160)}`)
+fs.writeFileSync(config, defaults)
+await command('tyraenchants reload')
 
 // Digging down from a stone floor
 await command('fill -8 -61 -8 8 -61 8 stone')

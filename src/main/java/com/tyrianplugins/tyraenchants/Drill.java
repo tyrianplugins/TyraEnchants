@@ -22,7 +22,7 @@ import org.bukkit.util.Vector;
 /** Mines an area instead of one block. */
 final class Drill implements Listener {
 
-    /** Blocks more than this many times harder than the mined one stay, so nobody gets obsidian by mining stone. */
+    /** Without break-harder-blocks, blocks more than this many times harder than the mined one stay. */
     private static final float HARDER = 10;
     private static final double REACH = 8;
 
@@ -51,8 +51,9 @@ final class Drill implements Listener {
             return;
         }
         final List<Block> area = area(player, block, settings.size(level), settings.keepFloor());
+        final float maxHardness = settings.breakHarderBlocks() ? Float.MAX_VALUE : hardness * HARDER;
         // After this block is really gone.
-        this.plugin.getServer().getScheduler().runTask(this.plugin, () -> this.mine(player, area, level, hardness * HARDER));
+        this.plugin.getServer().getScheduler().runTask(this.plugin, () -> this.mine(player, area, level, maxHardness));
     }
 
     private static List<Block> area(final Player player, final Block block, final int size, final boolean keepFloor) {
@@ -86,7 +87,7 @@ final class Drill implements Listener {
             for (final Block block : area) {
                 final ItemStack tool = player.getInventory().getItemInMainHand();
                 if (!player.isOnline() || player.isDead() || !player.getWorld().equals(block.getWorld())
-                    || TyraEnchant.DRILL.level(tool) != level || lastUse(tool)) {
+                    || TyraEnchant.DRILL.level(tool) != level || !this.plugin.settings().areaCostsOneBlock() && lastUse(tool)) {
                     return;
                 }
                 if (this.belongs(block, tool, maxHardness)) {
@@ -108,7 +109,7 @@ final class Drill implements Listener {
             && !(block.getState(false) instanceof TileState);
     }
 
-    /** The area never breaks the pickaxe. */
+    /** The extra blocks never break the pickaxe. */
     private static boolean lastUse(final ItemStack tool) {
         if (!(tool.getItemMeta() instanceof final Damageable meta) || meta.isUnbreakable()) {
             return false;
@@ -119,7 +120,7 @@ final class Drill implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onDamage(final PlayerItemDamageEvent event) {
-        if (event.getPlayer() == this.drilling && !this.plugin.settings().durabilityPerBlock()) {
+        if (event.getPlayer() == this.drilling && this.plugin.settings().areaCostsOneBlock()) {
             event.setCancelled(true);
         }
     }

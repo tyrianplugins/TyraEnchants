@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.tyrianplugins"
-version = "1.0.0"
+version = "1.1.0"
 description = "Drill, Haste and XP Boost enchantments for pickaxes"
 
 java {
