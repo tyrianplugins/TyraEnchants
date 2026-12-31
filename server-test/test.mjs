@@ -65,6 +65,7 @@ function missing (name = 'stone') {
 }
 
 async function hold (enchantments, damage = 0) {
+  await command('kill @e[type=item]') // or the drops of the last test get into the hand first
   await command('clear Miner')
   await command(`give Miner diamond_pickaxe[enchantments={${enchantments}},damage=${damage}]`)
   await until(() => bot.inventory.items().length === 1, 3000)
@@ -110,7 +111,8 @@ check('furnace, obsidian, spawner and dirt stay', ['furnace', 'obsidian', 'spawn
 await wall()
 await hold('"tyraenchants:drill":3', 1551) // 10 uses left of 1561
 await dig(0, -59, 2)
-check('the area never breaks the pickaxe', missing().length === 9 && bot.inventory.items().length === 1, `${missing().length} blocks`)
+const worn = (await command('data get entity Miner SelectedItem')).split('\n')[0]
+check('the area never breaks the pickaxe', missing().length === 9 && /diamond_pickaxe/.test(worn) && /damage"?: 1560/.test(worn), `${missing().length} blocks, ${worn.slice(-160)}`)
 
 // Digging down from a stone floor
 await command('fill -8 -61 -8 8 -61 8 stone')
@@ -127,6 +129,7 @@ await command('fill -8 -61 -8 8 -61 8 grass_block')
 await command('tp Miner 0.5 -60 0.5 0 0')
 await hold('"tyraenchants:haste":2')
 await sleep(500)
+console.log((await command('data get entity Miner SelectedItem')).split('\n')[0])
 const effect = await command('data get entity Miner active_effects')
 check('Haste II while holding', /haste/.test(effect) && /amplifier: 1b/.test(effect), effect.split('\n')[0].slice(-160))
 await command('clear Miner')
